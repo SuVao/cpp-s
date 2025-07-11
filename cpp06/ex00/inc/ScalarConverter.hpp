@@ -11,6 +11,7 @@
 #include <limits>
 #include <climits>
 #include <iomanip>
+#include <exception>
 
 class ScalarConverter
 {
@@ -35,6 +36,14 @@ public:
     bool is_pseudo();
     void Display_pseudo();
     bool limits();
+
+	class out_of_range : virtual public std::exception
+	{
+		virtual const char* what() const throw()
+		{
+			return "Int out of bounds";
+		}
+	};
 
 };
 

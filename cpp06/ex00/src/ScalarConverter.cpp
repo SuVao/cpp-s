@@ -5,7 +5,11 @@ ScalarConverter::~ScalarConverter() {}
 
 int ScalarConverter::getInt()
 {
-    return static_cast<int>(std::strtol(type1.c_str(), NULL, 10));
+	char *end;
+	long val = std::strtol(type1.c_str(), &end, 10);
+	//if (val > INT_MAX || val < INT_MIN)
+	//	return INT_MAX;
+    return static_cast<int>(val);
 }
 
 double ScalarConverter::getDouble()
@@ -136,6 +140,7 @@ bool ScalarConverter::limits()
 {
     try {
         int i = getInt();
+		(void)i;
         float f = getFloat();
         double d = getDouble();
 
@@ -153,7 +158,10 @@ void ScalarConverter::convert(const std::string& type)
 {
     ScalarConverter a(type);
     if (!a.limits())
+	{
         std::cout << "Impossible conversion, out of bounds.\n";
+		return ;
+	}
     if (a.is_int())
     {
         if (!a.is_char())
@@ -170,11 +178,11 @@ void ScalarConverter::convert(const std::string& type)
             std::cout << "Char: '" << a.getChar() << "'" << std::endl;
         else
             std::cout << "Char: Non displayable" << std::endl;
-        if (a.getInt())
+        if (a.is_int())
             std::cout << "Int: " << a.getInt() << std::endl;
         else
             std::cout << "Int: Impossible" << std::endl;
-        std::cout << "Float: " << std::fixed << std::setprecision(1) << (a.getDouble()) << "f" << '\n';
+        std::cout << "Float: " << std::fixed << std::setprecision(1) << (a.getFloat()) << "f" << '\n';
         std::cout << "Double: " << std::fixed << std::setprecision(1) << (a.getDouble()) << '\n';
     }
     else if (a.is_float())

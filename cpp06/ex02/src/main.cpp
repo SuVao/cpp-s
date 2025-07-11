@@ -5,19 +5,18 @@
 #include "../inc/A.hpp"
 #include <cstdlib>
 #include <ctime>
+#include <unistd.h>
 
 Base* generate()
 {
     std::srand(std::time(0));
     int i = std::rand() % 3 + 1;
-    std::cout << i << std::endl;
     switch (i)
     {
-        case (1): std::cout << "Returning A\n"; return new A();
-        case (2): std::cout << "Returning B\n"; return new B();
-        case (3): std::cout << "Returning C\n"; return new C();
+        case (1): return new A();
+        case (2): return new B();
+        case (3): return new C();
     }
-    std::cout << "aqui\n";
     return NULL;
 }
 void identify(Base* p)
@@ -46,9 +45,12 @@ void identify(Base& p)
 
 int main()
 {
-    Base* O = generate();
-
-    identify(*O);
-    identify(O);
-    delete O;
+	for (int i = 0; i < 3; i++)
+	{
+    	Base* O = generate();
+    	identify(*O);
+    	identify(O);
+    	delete O;
+		sleep(1);
+	}
 }
