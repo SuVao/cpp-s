@@ -5,5 +5,8 @@
 #define WHATEVER_HPP
 
 #include <iostream>
+#include <string>
+#include <cctype>
+
 
 #endif
