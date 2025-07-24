@@ -13,8 +13,8 @@ int main()
 
     Data* restored = Serialization::deserialize(raw);
 
-    std::cout << "Restaurado ID: " << restored->val << std::endl;
     std::cout << "Restaurado Nome: " << restored->name << std::endl;
-
+    std::cout << "Restaurado ID: " << restored->val << std::endl;
+	
     return 0;
 }

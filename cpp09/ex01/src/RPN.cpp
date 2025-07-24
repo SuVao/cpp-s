@@ -31,7 +31,7 @@ RPN::RPN(std::string str)
 		if (isdigit(str[i]))
 		{
 			int val1 = str[i] - '0';
-			a.push_back(val1);
+			a.push(val1);
 		}
 		if (str[i] == '+')
 		{
@@ -40,11 +40,11 @@ RPN::RPN(std::string str)
 				std::cerr << "Error: not enough operands\n";
 				break;
 			}
-			int top1 = a.back();
-			a.pop_back();
-			int top2 = a.back();
-			a.pop_back();
-			a.push_back(some(top2, top1));
+			int top1 = a.top();
+			a.pop();
+			int top2 = a.top();
+			a.pop();
+			a.push(some(top2, top1));
 		}
 		else if (str[i] == '-')
 		{
@@ -53,11 +53,11 @@ RPN::RPN(std::string str)
 				std::cerr << "Error: not enough operands\n";
 				break;
 			}
-			int top1 = a.back();
-			a.pop_back();
-			int top2 = a.back();
-			a.pop_back();
-			a.push_back(less(top2, top1));
+			int top1 = a.top();
+			a.pop();
+			int top2 = a.top();
+			a.pop();
+			a.push(less(top2, top1));
 		}
 		else if (str[i] == '*')
 		{
@@ -66,11 +66,11 @@ RPN::RPN(std::string str)
 				std::cerr << "Error: not enough operands\n";
 				break;
 			}
-			int top1 = a.back();
-			a.pop_back();
-			int top2 = a.back();
-			a.pop_back();
-			a.push_back(multiply(top2, top1));
+			int top1 = a.top();
+			a.pop();
+			int top2 = a.top();
+			a.pop();
+			a.push(multiply(top2, top1));
 		}
 		else if (str[i] == '/')
 		{
@@ -79,20 +79,20 @@ RPN::RPN(std::string str)
 				std::cerr << "Error: not enough operands\n";
 				break;
 			}
-			int top1 = a.back();
+			int top1 = a.top();
 			if (top1 == 0)
 			{
 				std::cerr << "Division by 0! \n";
 				break;
 			}
-			a.pop_back();
-			int top2 = a.back();
-			a.pop_back();
-			a.push_back(division(top2, top1));
+			a.pop();
+			int top2 = a.top();
+			a.pop();
+			a.push(division(top2, top1));
 		}
 	}
 	if (a.size() == 1)
-		std::cout << a.back() << '\n';
+		std::cout << a.top() << '\n';
 }
 
 RPN::~RPN() {}

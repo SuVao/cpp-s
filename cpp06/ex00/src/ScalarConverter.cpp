@@ -26,7 +26,7 @@ char ScalarConverter::getChar()
 {
     if (type1.length() == 3 && type1[0] == '\'' && type1[2] == '\'')
 		return type1[1];
-	return type1[0];
+	return getInt();
 }
 
 bool ScalarConverter::is_int()
@@ -39,7 +39,7 @@ bool ScalarConverter::is_int()
     if (i == type1.length())
         return false;
     for (; i < type1.length(); i++)
-        if (!isdigit(type1[i]))
+        if (!isdigit(type1[i]) && type1[i] != '.')
             return false;
     long val = std::strtol(type1.c_str(), NULL, 10);
     if (val  >= INT_MAX || val <= INT_MIN)

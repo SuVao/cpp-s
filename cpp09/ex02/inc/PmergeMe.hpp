@@ -15,6 +15,7 @@
 #include <iomanip>
 #include <exception>
 #include <list>
+#include <vector>
 #include <deque>
 #include <sys/time.h>
 
@@ -22,16 +23,20 @@ class PmergeMe
 {
 private:
 	std::deque<int> ola;
-	timeval start, end;
-	double elapsed;
+	std::vector<int> ola1;
+	timeval start1, end1;
+	timeval start2, end2;
+	double elapsed1, elapsed2;
 public:
 	PmergeMe(char **av, int ac);
 	~PmergeMe();
 	PmergeMe();
-	void parsing(int ac, char **av);
-	void Stop();
+	bool parsing(int ac, char **av);
+	void Stop1();
+	void Stop2();
 	template<typename T>
-	void insertionMerge(T a, T b);
+	void fordJohnsonSort(T &container);
+	bool some_repeat();
 };
 
 

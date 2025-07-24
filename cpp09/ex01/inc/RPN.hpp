@@ -7,12 +7,12 @@
 #include <string>
 #include <iostream>
 #include <vector>
+#include <stack>
 
 class RPN
 {
 private:
-	std::vector<int> a;
-	std::vector<char> b;
+	std::stack<int> a;
 public:
 	RPN(std::string arg);
 	~RPN();
