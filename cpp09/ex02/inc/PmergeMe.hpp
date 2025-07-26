@@ -18,6 +18,7 @@
 #include <vector>
 #include <deque>
 #include <sys/time.h>
+#include <iomanip>
 
 class PmergeMe
 {
