@@ -16,27 +16,22 @@
 class ScalarConverter
 {
     const std::string type1;
-public:
     ScalarConverter();
-    ~ScalarConverter();
     ScalarConverter(const std::string& a);
-    static void    convert(const std::string& literal);
-    char getChar();
+    int getChar();
     bool is_char();
-  
     float getFloat();
     bool is_float();
-  
     double getDouble();
     bool is_double();
-   
-    int  getInt();
-    bool is_int();
-
     bool is_pseudo();
     void Display_pseudo();
+    int  getInt();
     bool limits();
-
+    bool is_int();
+public:
+    static void    convert(const std::string& literal);
+    ~ScalarConverter();
 	class out_of_range : virtual public std::exception
 	{
 		virtual const char* what() const throw()

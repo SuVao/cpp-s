@@ -9,24 +9,24 @@ int ScalarConverter::getInt()
 	long val = std::strtol(type1.c_str(), &end, 10);
 	//if (val > INT_MAX || val < INT_MIN)
 	//	return INT_MAX;
-    return static_cast<int>(val);
+    return (val);
 }
 
 double ScalarConverter::getDouble()
 {
-    return static_cast<double>(std::strtod(type1.c_str(), NULL));    
+    return (std::strtod(type1.c_str(), NULL));    
 }
 
 float ScalarConverter::getFloat()
 {
-    return static_cast<float>(std::strtof(type1.c_str(), NULL));
+    return (std::strtof(type1.c_str(), NULL));
 }
 
-char ScalarConverter::getChar()
+int ScalarConverter::getChar()
 {
     if (type1.length() == 3 && type1[0] == '\'' && type1[2] == '\'')
-		return type1[1];
-	return getInt();
+		return static_cast<int>(type1[1]);
+	return static_cast<int>(type1[0]);
 }
 
 bool ScalarConverter::is_int()
@@ -167,44 +167,44 @@ void ScalarConverter::convert(const std::string& type)
         if (!a.is_char())
             std::cout << "Char: Non displayable" << '\n';
         else   
-            std::cout << "Char: '" << a.getChar() << "'" << '\n';
-        std::cout << "Int: " << (a.getInt()) << '\n';
-        std::cout << "Float: " << std::fixed << std::setprecision(1) << (a.getFloat()) << "f" << '\n';
-        std::cout << "Double: " << std::fixed << std::setprecision(1) << (a.getDouble()) << '\n';
+            std::cout << "Char: '" << static_cast<char>(a.getChar()) << "'" << '\n';
+        std::cout << "Int: " << static_cast<int>(a.getInt()) << '\n';
+        std::cout << "Float: " << std::fixed << std::setprecision(1) << static_cast<float>(a.getFloat()) << "f" << '\n';
+        std::cout << "Double: " << std::fixed << std::setprecision(1) << static_cast<double>(a.getDouble()) << '\n';
     }
     else if (a.is_double())
     {
         if (a.is_char())
-            std::cout << "Char: '" << a.getChar() << "'" << std::endl;
+            std::cout << "Char: '" << static_cast<char>(a.getChar()) << "'" << std::endl;
         else
             std::cout << "Char: Non displayable" << std::endl;
         if (a.is_int())
-            std::cout << "Int: " << a.getInt() << std::endl;
+            std::cout << "Int: " << static_cast<int>(a.getInt()) << std::endl;
         else
             std::cout << "Int: Impossible" << std::endl;
-        std::cout << "Float: " << std::fixed << std::setprecision(1) << (a.getFloat()) << "f" << '\n';
-        std::cout << "Double: " << std::fixed << std::setprecision(1) << (a.getDouble()) << '\n';
+        std::cout << "Float: " << std::fixed << std::setprecision(1) << static_cast<float>(a.getFloat()) << "f" << '\n';
+        std::cout << "Double: " << std::fixed << std::setprecision(1) << static_cast<double>(a.getDouble()) << '\n';
     }
     else if (a.is_float())
     {
         if (a.is_char())
-            std::cout << "Char: '" << a.getChar() << "'" << '\n';
+            std::cout << "Char: '" << static_cast<int>(a.getChar()) << "'" << '\n';
         else
             std::cout << "Char: Non displayable" << '\n';
         if (a.is_int())
-            std::cout << "Int: " << a.getInt() << '\n';
+            std::cout << "Int: " << static_cast<int>(a.getInt()) << '\n';
         else
             std::cout << "Int: Impossible" << '\n';
-        std::cout << "Float: " << std::fixed << std::setprecision(1) << (a.getFloat()) << "f" << '\n';
-        std::cout << "Double: " << std::fixed << std::setprecision(1) << (a.getDouble()) << '\n';
+        std::cout << "Float: " << std::fixed << std::setprecision(1) << static_cast<float>(a.getFloat()) << "f" << '\n';
+        std::cout << "Double: " << std::fixed << std::setprecision(1) << static_cast<double>(a.getDouble()) << '\n';
     }
     else if (a.is_char())
     {
         if (a.is_char())
-            std::cout << "Char: '" << a.getChar() << "'" << '\n';
+            std::cout << "Char: '" << static_cast<char>(a.getChar()) << "'" << '\n';
         else
             std::cout << "Char: Non displayable" << '\n';
-        int val = a.getChar();
+        int val = static_cast<int>(a.getChar());
         if (val >= 32 && val <= 126)
             std::cout << "Int: " << val << '\n';
         else
