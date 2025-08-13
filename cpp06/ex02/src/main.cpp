@@ -33,15 +33,30 @@ void identify(Base* p)
 
 void identify(Base& p)
 {
-    if (dynamic_cast<A*>(&p))
+    try {
+        if (!dynamic_cast<A*>(&p))
+            throw Base::bad_cast();
         std::cout << "A\n";
-    else if (dynamic_cast<B*>(&p))
+        return;
+    } catch (Base::bad_cast&) {}
+
+    try {
+        if (!dynamic_cast<B*>(&p))
+            throw Base::bad_cast();
         std::cout << "B\n";
-    else if (dynamic_cast<C*>(&p))
+        return;
+    } catch (Base::bad_cast&) {}
+
+    try {
+        if (!dynamic_cast<C*>(&p))
+            throw Base::bad_cast();
         std::cout << "C\n";
-    else
-        std::cout << "Unknow\n";
+        return;
+    } catch (Base::bad_cast&) {}
+
+    std::cout << "Unknown\n";
 }
+
 
 int main()
 {
