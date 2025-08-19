@@ -1,34 +1,6 @@
 
 #include "../inc/whatever.hpp"
 
-template <typename t>
-t min(t a, t  b)
-{
-	if (a < b)
-		return a;
-	else if (a == b)
-		return b;
-	return b;
-}
-template <typename t>
-t max(t a, t  b)
-{
-	if (a > b)
-		return a;
-	else if (a == b)
-		return b;
-	return b;
-}
-
-template <typename t>
-void swap(t& a, t&  b)
-{
-	t tmp;
-	tmp = a;
-	a = b;
-	b = tmp;
-}
-
 int main( void )
 {
 	int a = 2;

@@ -8,5 +8,16 @@
 #include <string>
 #include <cctype>
 
+template <typename t>
+t min(t a, t  b);
+
+template <typename t>
+t max(t a, t  b);
+
+template <typename t>
+void swap(t& a, t&  b);
+
+#include "../src/whatever.tpp"
+
 
 #endif
