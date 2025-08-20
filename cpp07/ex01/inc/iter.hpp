@@ -8,11 +8,17 @@
 
 
 template <typename T>
-void print(const T& ele);
+void print(const T& ele)
+{
+	std::cout << ele << "\n";
+}
+
 
 template <typename adr, typename len, typename printer>
-void iter(adr* adrr, len le, printer a);
-
-#include "../src/iter.tpp"
+void iter(adr* adrr, len le, printer a)
+{
+	for (len i = 0; i < le; i++)
+		a(adrr[i]);
+}
 
 #endif
