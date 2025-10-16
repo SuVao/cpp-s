@@ -50,9 +50,10 @@ int main(int ac, char** av)
 
 			double val1;
 			val_temp1 >> val1;
-			val1 = c.search_and_multiple(val1, date1);
+			if ((val1 = c.search_and_multiple(val1, date1)) == -1)
+				std::cerr << date1 << "=> Invalid date!" << '\n';
 			if (val1 > std::numeric_limits<int>::max())
-				std::cout << "Error: too large a number.\n";
+				std::cerr << "Error: too large a number.\n";
 			else
 				std::cout << date1 << " =>" << valueStr1 << " = "<< val1 << '\n';
 		}

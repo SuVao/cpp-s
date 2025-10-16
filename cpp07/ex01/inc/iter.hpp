@@ -6,13 +6,13 @@
 #include <iostream>
 #include <string>
 
-
+/* 
 template <typename T>
 void print(const T& ele)
 {
 	std::cout << ele << "\n";
 }
-
+ */
 
 template <typename adr, typename len, typename printer>
 void iter(adr* adrr, len le, printer a)

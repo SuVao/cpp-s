@@ -9,6 +9,7 @@
 #include <stack>
 #include <deque>
 #include <iostream>
+#include <list>
 
 template <typename T, typename Mutant = std::deque<T> >
 class MutantStack : public std::stack<T, Mutant>

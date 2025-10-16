@@ -16,7 +16,7 @@ class error : public std::exception
 public:
 	const char* what() const throw()
 	{
-		return "Occurrence didn't found!\n";
+		return "Occurrence not found!";
 	}
 };
 

@@ -25,6 +25,9 @@ public:
 	void Inserting(const std::string& date, double& valeu);
 	void Print();
 	double search_and_multiple(double val, std::string date);
+	bool checking_date(std::string date);
+	int to_int(const std::string &str);
+
 };
 
 
