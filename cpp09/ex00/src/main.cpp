@@ -27,7 +27,9 @@ int main(int ac, char** av)
 		std::string date = l.substr(0, sep);
 		std::string valueStr = l.substr(sep + 1);
 		std::stringstream val_temp(valueStr);
+
 		double val;
+		
 
 		val_temp >> val;
 		c.Inserting(date, val);
@@ -41,17 +43,26 @@ int main(int ac, char** av)
 			continue;
 		size_t sep1 = n.find('|');
 		if (sep1 == std::string::npos)
-			std::cout << "Error bad input => " << n << '\n';
+			std::cerr << "Error: bad input => " << n << '\n';
 		else
 		{
 			std::string date1 = n.substr(0, sep1 - 1);
 			std::string valueStr1 = n.substr(sep1 + 1);
 			std::stringstream val_temp1(valueStr1);
-
+			//std::cout << "date: " << date1 << '\n';
 			double val1;
 			val_temp1 >> val1;
-			if ((val1 = c.search_and_multiple(val1, date1)) == -1)
-				std::cerr << date1 << "=> Invalid date!" << '\n';
+			if (val1 < 0)
+			{
+				std::cerr << "Error: not a positive number.\n";
+				continue;
+			}
+			if (!checking_date(date1))
+			{
+				std::cerr << date1 << " => Invalid date!" << '\n';
+				continue;
+			}
+			val1 = c.search_and_multiple(val1, date1);
 			if (val1 > std::numeric_limits<int>::max())
 				std::cerr << "Error: too large a number.\n";
 			else
