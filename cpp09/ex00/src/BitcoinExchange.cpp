@@ -35,10 +35,10 @@ double BitcoinExchange::search_and_multiple(double val, std::string date)
 
 int to_int(const std::string &str)
 {
-    std::stringstream ss(str);
-    int num;
-    ss >> num;
-    return num;
+	std::stringstream ss(str);
+	int num;
+	ss >> num;
+	return num;
 }
 
 bool checking_date(std::string date)
@@ -50,17 +50,10 @@ bool checking_date(std::string date)
     int day = to_int(date.substr(8, 2)); 
 	
     if (month < 1 || month > 12)
-    {
-     //   std::cout << "aqu2\n";
         return false;
-    }
     
-    // Verifica se o dia é válido em geral
     if (day < 1)
-    {
-        std::cout << "aqu3\n";
         return false;
-    }
 
     int days_in_month;
 
@@ -73,20 +66,13 @@ bool checking_date(std::string date)
             days_in_month = 30;
             break;
         case 2:
-            // Verifica ano bissexto
             if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
                 days_in_month = 29;
             else
                 days_in_month = 28;
             break;
         default:
-        {
-            std::cout << "aqu4\n";
             return false;
-        }
     }
-
-    // Verifica se o dia não excede o limite do mês
-  //  std::cout << day << " | " << days_in_month << '\n';
     return day <= days_in_month;
 }
