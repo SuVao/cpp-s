@@ -34,7 +34,6 @@ int main(int ac, char** av)
 		val_temp >> val;
 		c.Inserting(date, val);
 	}
-	//c.Print();
 	while (std::getline(b, n))
 	{
 		if (n.empty())
@@ -49,7 +48,6 @@ int main(int ac, char** av)
 			std::string date1 = n.substr(0, sep1 - 1);
 			std::string valueStr1 = n.substr(sep1 + 1);
 			std::stringstream val_temp1(valueStr1);
-			//std::cout << "date: " << date1 << '\n';
 			double val1;
 			val_temp1 >> val1;
 			if (val1 < 0)
