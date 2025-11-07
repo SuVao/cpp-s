@@ -29,6 +29,9 @@ private:
 	timeval start2, end2;
 	double elapsed1, elapsed2;
 public:
+	PmergeMe();
+	PmergeMe(const PmergeMe& other);
+	PmergeMe& operator=(const PmergeMe& other);
 	PmergeMe(char **av, int ac);
 	~PmergeMe();
 	PmergeMe();

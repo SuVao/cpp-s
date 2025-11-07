@@ -3,6 +3,29 @@
 
 PmergeMe::PmergeMe() {}
 
+PmergeMe::PmergeMe() : ola(0), ola1(0), start1(), start2(), end1(), end2(),
+elapsed1(0), elapsed2(0) {}
+
+PmergeMe::PmergeMe(const PmergeMe& other) : ola(other.ola), ola1(other.ola1), 
+start1(other.start1), start2(other.start2), end1(other.end1), end2(other.end2),
+elapsed1(other.elapsed1), elapsed2(other.elapsed2) {}
+
+PmergeMe& PmergeMe::operator=(const PmergeMe& other) 
+{
+	if (this != &other)
+	{
+		ola = other.ola;
+		ola1 = other.ola1;
+		start1 = other.start1;
+		start2 = other.start2;
+		end1 = other.end1;
+		end2 = other.end2;
+		elapsed1 = other.elapsed1;
+		elapsed2 = other.elapsed2;
+	}
+	return *this;
+}
+
 PmergeMe::~PmergeMe() {}
 
 bool PmergeMe::parsing(int ac, char **av)
@@ -110,35 +133,6 @@ PmergeMe::PmergeMe(char **av, int ac)
 	          << " elements with std::vector : " << std::fixed << std::setprecision(5) << elapsed2 / 1000000.0 << " us\n";
 }
 
-
-
-/* template<typename T>
-void  PmergeMe::fordJohnsonSort(T &container)
-{
-    if (container.size() <= 1)
-        return;
-    // Formar pares e ordená-los
-    T mainChain, pend;
-    for (size_t i = 0; i < container.size(); i += 2)
-    {
-        if (container[i] > container[i + 1])
-		    std::swap(container[i], container[i + 1]);
-		mainChain.push_back(std::move(container[i + 1]));  // move em vez de copiar
-		pend.push_back(std::move(container[i]));           // idem
-
-        else
-            mainChain.push_back(container[i]);    // último ímpar
-    }
-    fordJohnsonSort(mainChain);
-    for (size_t i = 0; i < pend.size(); i++)
-    {
-        typename T::iterator pos = std::lower_bound(mainChain.begin(), mainChain.end(), pend[i]);
-        mainChain.insert(pos, pend[i]);
-    }
-
-    std::copy(mainChain.begin(), mainChain.end(), container.begin());
-} */
-
 template<typename T>
 void PmergeMe::fordJohnsonSort(T &container)
 {
@@ -171,21 +165,15 @@ void PmergeMe::fordJohnsonSort(T &container)
     // 4. Insere os menores na posição correta
     for (size_t i = 0; i < pend.size(); i++)
     {
-        typename T::iterator pos =
-            std::lower_bound(container.begin(), container.end(), pend[i]);
+        typename T::iterator pos = std::lower_bound(container.begin(), container.end(), pend[i]);
         container.insert(pos, pend[i]);
     }
 }
 
 
-
-
 void PmergeMe::Stop1()
 {
     gettimeofday(&end1, NULL);
-    //long seconds = end1.tv_sec - start1.tv_sec;
-    //long micros = end1.tv_usec - start1.tv_usec;
-    //elapsed1 = (seconds * 1000000.0) + micros;
 	elapsed1 = ((end1.tv_sec - start1.tv_sec) * 1000000.0) + (end1.tv_usec - start1.tv_usec);
 
 }
@@ -193,9 +181,5 @@ void PmergeMe::Stop1()
 void PmergeMe::Stop2()
 {
     gettimeofday(&end2, NULL);
-   // long seconds = end2.tv_sec - start2.tv_sec;
-   // long micros = end2.tv_usec - start2.tv_usec;
-
 	elapsed2 = ((end2.tv_sec - start2.tv_sec) * 1000000.0) + (end2.tv_usec - start2.tv_usec);
-    //elapsed2 = (seconds * 1000000.0) + micros;
 }

@@ -21,6 +21,8 @@ private:
 	std::map<std::string, double> a;
 public: 
 	BitcoinExchange();
+	BitcoinExchange(const BitcoinExchange& other);
+	BitcoinExchange& operator=(const BitcoinExchange& other);
 	~BitcoinExchange();
 	void Inserting(const std::string& date, double& valeu);
 	void Print();

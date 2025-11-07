@@ -1,6 +1,19 @@
 
 #include "../inc/RPN.hpp"
 
+RPN::RPN() : a() {}
+
+RPN::RPN(const RPN& other) : a(other.a) {}
+
+RPN& RPN::operator=(const RPN& other)
+{
+	if (this != &other)
+	{
+		a = other.a;
+	}
+	return *this;
+}
+
 bool no_signes(const std::string& s)
 {
 	for (size_t i = 0; i < s.length(); i++)
@@ -19,18 +32,23 @@ RPN::RPN(std::string str)
 		std::cerr << "Error: not enough operandors\n";
 		return ;
 	}
+	if (str.length() > 1)
+	{
+		std::cerr << "Error: number too large!\n";
+		return ;
+	}
 	for (size_t i = 0; i < str.length();i++)
 	{
-		/* if (a.size() < 2)
-		{
-			std::cerr << "Error: not enough operands\n";
-			break;
-		} */
 		if (std::isspace(str[i]))
     		continue;
 		if (isdigit(str[i]))
 		{
 			int val1 = str[i] - '0';
+			if (val1 > 9)
+			{
+				std::cerr << "Error: number too large!\n";
+				return ;
+			}
 			a.push(val1);
 		}
 		if (str[i] == '+')

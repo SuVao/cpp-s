@@ -14,6 +14,9 @@ class RPN
 private:
 	std::stack<int> a;
 public:
+	RPN();
+	RPN(const RPN& other);
+	RPN& operator=(const RPN& other);
 	RPN(std::string arg);
 	~RPN();
 	int multiply(int nb, int nb2);
