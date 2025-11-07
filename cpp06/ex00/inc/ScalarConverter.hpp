@@ -15,6 +15,7 @@
 
 class ScalarConverter
 {
+private:
     const std::string type1;
     ScalarConverter();
     ScalarConverter(const std::string& a);

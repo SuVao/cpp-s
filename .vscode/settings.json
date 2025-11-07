@@ -59,7 +59,8 @@
 		"typeinfo": "cpp",
 		"variant": "cpp",
 		"fstream": "cpp",
-		"list": "cpp"
+		"list": "cpp",
+		"ranges": "cpp"
 	},
 	"C_Cpp.errorSquiggles": "enabled"
 }

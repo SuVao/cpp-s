@@ -16,9 +16,24 @@ RPN& RPN::operator=(const RPN& other)
 
 bool no_signes(const std::string& s)
 {
+	int count_s = 0;
+	int count_n = 0;
+	for (int i = static_cast<int>(s.length()) - 1; i >= 0; i--)
+	{
+    	if (isdigit(s[i]))
+    	{
+    	    count_n++;
+    	    while (i >= 0 && isdigit(s[i]))
+    	        i--;
+    	}
+    	if (i >= 0 && (s[i] == '-' || s[i] == '+' || s[i] == '*' || s[i] == '/'))
+    	    count_s++;
+	}
+	if (count_s != count_n - 1)
+		return false;
 	for (size_t i = 0; i < s.length(); i++)
 	{
-		if (s[i] == '-' || s[i] == '+' || s[i] == '*' || s[i] == '/')
+		if (i >= 0 && (s[i] == '-' || s[i] == '+' || s[i] == '*' || s[i] == '/'))
 			return true;
 	}
 	return false;
@@ -29,7 +44,7 @@ RPN::RPN(std::string str)
 {
 	if (!no_signes(str))
 	{
-		std::cerr << "Error: not enough operandors\n";
+		std::cerr << "Error\n";
 		return ;
 	}
 	if (str.length() > 1)
@@ -49,14 +64,23 @@ RPN::RPN(std::string str)
 				std::cerr << "Error: number too large!\n";
 				return ;
 			}
+			std::string val;
+			while (isdigit(str[i]) && !std::isspace(str[i]))
+			{
+				val += str[i];
+				i++;
+			}
+			std::stringstream ss(val);
+			int val1;
+			ss >> val1;
 			a.push(val1);
 		}
 		if (str[i] == '+')
 		{
 			if (a.size() < 2)
 			{
-				std::cerr << "Error: not enough operands\n";
-				break;
+				std::cerr << "Error\n";
+				return ;
 			}
 			int top1 = a.top();
 			a.pop();
@@ -68,8 +92,8 @@ RPN::RPN(std::string str)
 		{
 			if (a.size() < 2)
 			{
-				std::cerr << "Error: not enough operands\n";
-				break;
+				std::cerr << "Error\n";
+				return ;
 			}
 			int top1 = a.top();
 			a.pop();
@@ -81,8 +105,8 @@ RPN::RPN(std::string str)
 		{
 			if (a.size() < 2)
 			{
-				std::cerr << "Error: not enough operands\n";
-				break;
+				std::cerr << "Error\n";
+				return ;
 			}
 			int top1 = a.top();
 			a.pop();
@@ -94,14 +118,14 @@ RPN::RPN(std::string str)
 		{
 			if (a.size() < 2)
 			{
-				std::cerr << "Error: not enough operands\n";
-				break;
+				std::cerr << "Error\n";
+				return ;
 			}
 			int top1 = a.top();
 			if (top1 == 0)
 			{
-				std::cerr << "Division by 0! \n";
-				break;
+				std::cerr << "Division by 0!\n";
+				return;
 			}
 			a.pop();
 			int top2 = a.top();

@@ -25,8 +25,8 @@ float ScalarConverter::getFloat()
 int ScalarConverter::getChar()
 {
     if (type1.length() == 3 && type1[0] == '\'' && type1[2] == '\'')
-		return static_cast<int>(type1[1]);
-	return static_cast<int>(type1[0]);
+		return (type1[1]);
+	return (type1[0]);
 }
 
 bool ScalarConverter::is_int()
