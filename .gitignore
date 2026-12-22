@@ -1,0 +1,32 @@
+# Compiled object files and static libraries
+*.o
+*.a
+*.so
+
+# Executables and binaries
+*/
+
+# Build directories
+build/
+objs/
+obj/
+bin/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+
+# Subject PDFs (keep locally, do not track)
+*.pdf
+
+# Test artifacts
+infile
+outfile
+test.txt
+test1.txt
